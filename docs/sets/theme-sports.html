@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sets · Brickonomy</title>
+<link rel="stylesheet" href="../static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body data-static="1" data-base="../">
+<header class="app">
+  <a class="logo" href="../index.html">
+    <svg width="28" height="22" viewBox="0 0 26 20" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#38d4e0"/>
+      </linearGradient></defs>
+      <rect x="4"  y="0" width="7" height="4" rx="1.2" fill="url(#lg)"/>
+      <rect x="15" y="0" width="7" height="4" rx="1.2" fill="url(#lg)"/>
+      <rect x="0" y="4" width="26" height="16" rx="2.5" fill="url(#lg)"/>
+    </svg>
+    Brick<b>onomy</b>
+  </a>
+  <nav class="tabs">
+    
+    <a href="../index.html" class="">Dashboard</a>
+    <a href="../sets/index.html" class="active">Sets</a>
+    <a href="../themes.html" class="">Themes</a>
+    <a href="../deals.html" class="">Deals</a>
+    <a href="../portfolio.html" class="">Portfolio</a>
+    
+  </nav>
+  <div class="spacer"></div>
+  <div class="sitesearch">
+    <input class="inp" id="siteSearch" type="search" autocomplete="off"
+           placeholder="Search sets &amp; minifigs…" aria-label="Search the catalog">
+    <div class="sresults" id="siteSearchResults" hidden></div>
+  </div>
+  
+  <span class="chip" title="Static snapshot published to GitHub Pages">📄 snapshot · ILS</span>
+  
+</header>
+
+<main>
+
+
+<div class="eyebrow">Catalog</div>
+<h1>Sets</h1>
+<p class="sub">Every LEGO set ever released — 34,276 items.
+   Search by number, name or theme; sets with scanned prices open their own page.</p>
+
+<div class="searchrow">
+  <input class="inp" id="catalogSearch" type="search" autocomplete="off"
+         placeholder="Search the whole catalog… (e.g. 75192, Falcon, Technic)" aria-label="Search all sets">
+  <select class="inp" id="catalogTheme" aria-label="Filter by theme"><option value="">All themes</option></select>
+  <select class="inp" id="catalogSort" aria-label="Sort">
+    <option value="year">Newest first</option>
+    <option value="year-asc">Oldest first</option>
+    <option value="id">Set number</option>
+    <option value="parts">Most parts</option>
+  </select>
+  <label class="chip"><input type="checkbox" id="catalogPriced" style="accent-color:var(--accent)"> priced only</label>
+</div>
+
+<div class="card">
+  <div id="catalogCount" style="color:var(--muted);font-size:12.5px;margin-bottom:8px">Loading catalog…</div>
+  <div class="table-scroll">
+  <table id="catalogTable">
+    <thead>
+      <tr><th>Set</th><th>Theme</th><th class="num">Year</th><th class="num">Parts</th><th>Prices</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  <div class="searchrow" style="justify-content:center;margin-top:12px">
+    <button class="btn-ghost" id="catalogMore" hidden>Show more</button>
+  </div>
+</div>
+
+
+</main>
+
+<footer class="note">
+  Brickonomy · self-hosted, no API keys · sources: BrickLink, eBay, BrickOwl
+  · static snapshot — run <code>python -m brickonomy.export</code> to update
+  
+</footer>
+
+<script src="../static/app.js"></script>
+</body>
+</html>
