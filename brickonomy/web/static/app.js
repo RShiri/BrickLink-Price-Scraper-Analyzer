@@ -4,6 +4,12 @@
 
   const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
+  // Static-export mode: pages are served from GitHub Pages (or any file host);
+  // API endpoints become pre-rendered .json files under the site base path.
+  const IS_STATIC = document.body.dataset.static === "1";
+  const BASE = document.body.dataset.base || "";
+  const apiURL = (path) => (IS_STATIC ? `${BASE}${path}.json` : path);
+
   const CHART_DEFAULTS = {
     color: css("--muted") || "#66718f",
     borderColor: css("--grid") || "rgba(124,160,255,0.10)",
@@ -25,7 +31,7 @@
   const historyCanvas = document.getElementById("historyChart");
   if (historyCanvas && window.Chart) {
     const itemId = historyCanvas.dataset.item;
-    fetch(`/api/sets/${itemId}/history`)
+    fetch(apiURL(`/api/sets/${itemId}/history`))
       .then((r) => r.json())
       .then((data) => {
         const datasets = [];
@@ -85,7 +91,7 @@
   // ── portfolio: value over time ─────────────────────────────────────────
   const pfCanvas = document.getElementById("portfolioChart");
   if (pfCanvas && window.Chart) {
-    fetch("/api/portfolio/history")
+    fetch(apiURL("/api/portfolio/history"))
       .then((r) => r.json())
       .then((data) => {
         const pts = (data.series || []).map((p) => ({ x: p.t, y: p.v }));
@@ -119,6 +125,19 @@
       })
       .catch(() => { pfCanvas.parentElement.textContent = "Could not load portfolio history."; });
   }
+
+  // ── client-side table filter (static pages have no server search) ──────
+  document.querySelectorAll("input[data-filter-table]").forEach((input) => {
+    const table = document.getElementById(input.dataset.filterTable);
+    if (!table) return;
+    input.addEventListener("input", () => {
+      const needle = input.value.trim().toLowerCase();
+      table.querySelectorAll("tr").forEach((tr, i) => {
+        if (i === 0) return; // header
+        tr.style.display = !needle || tr.textContent.toLowerCase().includes(needle) ? "" : "none";
+      });
+    });
+  });
 
   // ── refresh page: live progress polling ────────────────────────────────
   const scanStatus = document.getElementById("scanStatus");
